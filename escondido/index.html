@@ -94,57 +94,45 @@
 <section class="collection" id="colecao">
   <div class="collection-head">
     <p class="eyebrow collection-eyebrow">uma curadoria de propriedades singulares de niterói</p>
-    <h2 class="collection-title">bairros da cidade</h2>
+    <h2 class="collection-title">escolha sua vizinhança</h2>
   </div>
 
-  <div class="collection-grid" id="collection-grid">
+  <div class="neighborhoods-grid" id="collection-grid">
 
-    <article class="item" data-purpose="comprar" data-tipo="apartamento">
-      <a class="item-photo" href="#">
-        <img src="/presentes/img/buque-florissima.jpg" alt="[SUBSTITUIR: descrição da foto]">
-        <div class="item-hover">
-          <span class="item-hover-btn">VER DETALHES</span>
-        </div>
-      </a>
-      <h3>[Nome do item]</h3>
-      <p class="item-desc">[SUBSTITUIR: descrição curta]</p>
-      <p class="item-price">R$ [valor]</p>
+    <article class="neighborhood-card neighborhood-tone-1">
+      <div class="neighborhood-name">
+        <span class="neighborhood-line"></span>
+        ICARAÍ
+      </div>
+      <div class="neighborhood-hover">
+        <h3>Icaraí</h3>
+        <p>O coração de Niterói, com vista para a Baía de Guanabara e a orla mais badalada da cidade.</p>
+        <span class="neighborhood-btn">MAIS DETALHES</span>
+      </div>
     </article>
 
-    <article class="item" data-purpose="alugar" data-tipo="casa">
-      <a class="item-photo" href="#">
-        <img src="/presentes/img/box-celebracao.jpg" alt="[SUBSTITUIR: descrição da foto]">
-        <div class="item-hover">
-          <span class="item-hover-btn">VER DETALHES</span>
-        </div>
-      </a>
-      <h3>[Nome do item]</h3>
-      <p class="item-desc">[SUBSTITUIR: descrição curta]</p>
-      <p class="item-price">R$ [valor]</p>
+    <article class="neighborhood-card neighborhood-tone-2">
+      <div class="neighborhood-name">
+        <span class="neighborhood-line"></span>
+        SANTA ROSA
+      </div>
+      <div class="neighborhood-hover">
+        <h3>Santa Rosa</h3>
+        <p>Tranquilo e residencial, a poucos passos da praia e com fácil acesso ao centro.</p>
+        <span class="neighborhood-btn">MAIS DETALHES</span>
+      </div>
     </article>
 
-    <article class="item" data-purpose="comprar" data-tipo="cobertura">
-      <a class="item-photo" href="#">
-        <img src="/presentes/img/amor-no-ar.jpg" alt="[SUBSTITUIR: descrição da foto]">
-        <div class="item-hover">
-          <span class="item-hover-btn">VER DETALHES</span>
-        </div>
-      </a>
-      <h3>[Nome do item]</h3>
-      <p class="item-desc">[SUBSTITUIR: descrição curta]</p>
-      <p class="item-price">R$ [valor]</p>
-    </article>
-
-    <article class="item" data-purpose="comprar" data-tipo="studio">
-      <a class="item-photo" href="#">
-        <img src="/presentes/img/orquidea.jpg" alt="[SUBSTITUIR: descrição da foto]">
-        <div class="item-hover">
-          <span class="item-hover-btn">VER DETALHES</span>
-        </div>
-      </a>
-      <h3>[Nome do item]</h3>
-      <p class="item-desc">[SUBSTITUIR: descrição curta]</p>
-      <p class="item-price">R$ [valor]</p>
+    <article class="neighborhood-card neighborhood-tone-3">
+      <div class="neighborhood-name">
+        <span class="neighborhood-line"></span>
+        ITACOATIARA
+      </div>
+      <div class="neighborhood-hover">
+        <h3>Itacoatiara</h3>
+        <p>Natureza, trilhas e uma das praias mais bonitas do Rio de Janeiro.</p>
+        <span class="neighborhood-btn">MAIS DETALHES</span>
+      </div>
     </article>
 
   </div>
@@ -269,7 +257,7 @@
       item.style.display = matches ? '' : 'none';
       if (matches) visibleCount++;
     });
-    searchEmpty.hidden = visibleCount > 0;
+    searchEmpty.hidden = visibleCount > 0 || items.length === 0;
   }
 
   searchInput.addEventListener('input', filterItems);

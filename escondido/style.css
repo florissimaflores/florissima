@@ -455,77 +455,92 @@ header.site.scrolled .header-nav a { color: var(--rose); }
   font-size: 38px;
 }
 
-.collection-grid {
+.neighborhoods-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px 40px;
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.item { display: flex; flex-direction: column; }
-
-.item-photo {
+.neighborhood-card {
   position: relative;
-  display: block;
-  width: 100%;
-  padding-bottom: 66%;
+  height: 560px;
   overflow: hidden;
-  background: var(--cream-deep);
-  margin-bottom: 18px;
 }
 
-.item-photo img {
+.neighborhood-tone-1 { background: linear-gradient(145deg, #5c5650, #35312d); }
+.neighborhood-tone-2 { background: linear-gradient(145deg, #4e5650, #2c322d); }
+.neighborhood-tone-3 { background: linear-gradient(145deg, #565048, #302c26); }
+
+.neighborhood-card::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 45%);
 }
 
-.item-photo:hover img { transform: scale(1.06); }
-
-.item-hover {
+.neighborhood-name {
   position: absolute;
-  inset: 0;
-  background: rgba(20, 20, 20, 0.55);
+  left: 32px;
+  bottom: 32px;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
-  opacity: 0;
+  gap: 16px;
+  color: #fff;
+  font-family: "Marcellus", serif;
+  font-size: 19px;
+  letter-spacing: 0.08em;
   transition: opacity 0.3s ease;
 }
 
-.item-photo:hover .item-hover { opacity: 1; }
-
-.item-hover-btn {
-  border: 1px solid #fff;
-  color: #fff;
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  padding: 12px 26px;
+.neighborhood-line {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.6);
 }
 
-.item h3 {
-  font-size: 19px;
+.neighborhood-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 50px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.neighborhood-card:hover .neighborhood-hover { opacity: 1; }
+.neighborhood-card:hover .neighborhood-name { opacity: 0; }
+
+.neighborhood-hover h3 {
+  font-family: "Marcellus", serif;
+  font-size: 30px;
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink);
-  margin-bottom: 8px;
 }
 
-.item-desc {
-  font-size: 14px;
+.neighborhood-hover p {
+  font-size: 15px;
   line-height: 1.6;
   color: var(--ink);
-  opacity: 0.8;
-  margin: 0 0 10px;
+  margin: 0;
+  max-width: 320px;
 }
 
-.item-price {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--rose-dark);
-  margin: 0;
+.neighborhood-btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  padding: 12px 26px;
+  margin-top: 4px;
 }
 
 /* Contact */
@@ -634,7 +649,10 @@ footer.site {
   .search-selects { flex-direction: column; }
   .search-row { flex-direction: column; }
   .search-btn { padding: 14px 32px; }
-  .collection-grid { grid-template-columns: 1fr; gap: 44px; }
-  .collection { padding: 60px 20px; }
+  .neighborhoods-grid { grid-template-columns: 1fr; }
+  .neighborhood-card { height: 420px; }
+  .neighborhood-hover { padding: 0 32px; }
+  .collection { padding: 60px 0; }
+  .collection-head { padding: 0 20px; }
   .contact { padding: 60px 24px; }
 }
