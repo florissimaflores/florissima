@@ -97,47 +97,106 @@
     <h2 class="collection-title">escolha sua vizinhança</h2>
   </div>
 
-  <div class="neighborhoods-grid" id="collection-grid">
+  <div class="neighborhoods-carousel">
+    <div class="neighborhoods-grid" id="collection-grid">
 
-    <article class="neighborhood-card">
-      <img src="/escondido/img/icarai.jpg" alt="Vista de Icaraí com o MAC Niterói, igreja histórica e o Cristo Redentor ao fundo">
-      <div class="neighborhood-name">
-        <span class="neighborhood-line"></span>
-        ICARAÍ
-      </div>
-      <div class="neighborhood-hover">
-        <h3>Icaraí</h3>
-        <p>O coração de Niterói, com vista para a Baía de Guanabara e a orla mais badalada da cidade.</p>
-        <span class="neighborhood-btn">MAIS DETALHES</span>
-      </div>
-    </article>
+      <article class="neighborhood-card">
+        <img src="/escondido/img/icarai.jpg" alt="Vista de Icaraí com o MAC Niterói, igreja histórica e o Cristo Redentor ao fundo">
+        <div class="neighborhood-name">
+          <span class="neighborhood-line"></span>
+          ICARAÍ
+        </div>
+        <div class="neighborhood-hover">
+          <h3>Icaraí</h3>
+          <p>O coração de Niterói, com vista para a Baía de Guanabara e a orla mais badalada da cidade.</p>
+          <span class="neighborhood-btn">MAIS DETALHES</span>
+        </div>
+      </article>
 
-    <article class="neighborhood-card">
-      <img src="/escondido/img/santa-rosa.jpg" alt="Estátua no mirante de Santa Rosa com o Cristo Redentor ao fundo, em luz dourada do fim de tarde">
-      <div class="neighborhood-name">
-        <span class="neighborhood-line"></span>
-        SANTA ROSA
-      </div>
-      <div class="neighborhood-hover">
-        <h3>Santa Rosa</h3>
-        <p>Tranquilo e residencial, a poucos passos da praia e com fácil acesso ao centro.</p>
-        <span class="neighborhood-btn">MAIS DETALHES</span>
-      </div>
-    </article>
+      <article class="neighborhood-card">
+        <img src="/escondido/img/santa-rosa.jpg" alt="Estátua no mirante de Santa Rosa com o Cristo Redentor ao fundo, em luz dourada do fim de tarde">
+        <div class="neighborhood-name">
+          <span class="neighborhood-line"></span>
+          SANTA ROSA
+        </div>
+        <div class="neighborhood-hover">
+          <h3>Santa Rosa</h3>
+          <p>Tranquilo e residencial, a poucos passos da praia e com fácil acesso ao centro.</p>
+          <span class="neighborhood-btn">MAIS DETALHES</span>
+        </div>
+      </article>
 
-    <article class="neighborhood-card">
-      <img src="/escondido/img/itacoatiara.jpg" alt="Vista aérea da Praia de Itacoatiara, com costão rochoso e mar esverdeado, Niterói">
-      <div class="neighborhood-name">
-        <span class="neighborhood-line"></span>
-        ITACOATIARA
-      </div>
-      <div class="neighborhood-hover">
-        <h3>Itacoatiara</h3>
-        <p>Natureza, trilhas e uma das praias mais bonitas do Rio de Janeiro.</p>
-        <span class="neighborhood-btn">MAIS DETALHES</span>
-      </div>
-    </article>
+      <article class="neighborhood-card">
+        <img src="/escondido/img/itacoatiara.jpg" alt="Vista aérea da Praia de Itacoatiara, com costão rochoso e mar esverdeado, Niterói">
+        <div class="neighborhood-name">
+          <span class="neighborhood-line"></span>
+          ITACOATIARA
+        </div>
+        <div class="neighborhood-hover">
+          <h3>Itacoatiara</h3>
+          <p>Natureza, trilhas e uma das praias mais bonitas do Rio de Janeiro.</p>
+          <span class="neighborhood-btn">MAIS DETALHES</span>
+        </div>
+      </article>
 
+      <article class="neighborhood-card neighborhood-tone-1">
+        <div class="neighborhood-name">
+          <span class="neighborhood-line"></span>
+          PIRATININGA
+        </div>
+        <div class="neighborhood-hover">
+          <h3>Piratininga</h3>
+          <p>Praia extensa, lagoa e point de kitesurf, com um ritmo mais tranquilo e family-friendly.</p>
+          <span class="neighborhood-btn">MAIS DETALHES</span>
+        </div>
+      </article>
+
+      <article class="neighborhood-card neighborhood-tone-2">
+        <div class="neighborhood-name">
+          <span class="neighborhood-line"></span>
+          CHARITAS
+        </div>
+        <div class="neighborhood-hover">
+          <h3>Charitas</h3>
+          <p>Charme boho, pôr do sol na baía e vida noturna à beira-mar.</p>
+          <span class="neighborhood-btn">MAIS DETALHES</span>
+        </div>
+      </article>
+
+      <article class="neighborhood-card neighborhood-tone-3">
+        <div class="neighborhood-name">
+          <span class="neighborhood-line"></span>
+          SÃO FRANCISCO
+        </div>
+        <div class="neighborhood-hover">
+          <h3>São Francisco</h3>
+          <p>Tradicional e arborizado, com vista para a Baía de Guanabara.</p>
+          <span class="neighborhood-btn">MAIS DETALHES</span>
+        </div>
+      </article>
+
+      <article class="neighborhood-card neighborhood-tone-1">
+        <div class="neighborhood-name">
+          <span class="neighborhood-line"></span>
+          INGÁ
+        </div>
+        <div class="neighborhood-hover">
+          <h3>Ingá</h3>
+          <p>Badalado e boêmio, cheio de bares e vida cultural, pertinho do centro.</p>
+          <span class="neighborhood-btn">MAIS DETALHES</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="neighborhoods-nav">
+      <button type="button" class="neighborhoods-arrow" id="neighborhoods-prev" aria-label="Bairro anterior">
+        <svg width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5 1.5 7.5l6 6"></path></svg>
+      </button>
+      <button type="button" class="neighborhoods-arrow" id="neighborhoods-next" aria-label="Próximo bairro">
+        <svg width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l6 6-6 6"></path></svg>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -271,6 +330,28 @@
   });
 
   filterItems();
+
+  var carouselTrack = document.getElementById('collection-grid');
+  var prevBtn = document.getElementById('neighborhoods-prev');
+  var nextBtn = document.getElementById('neighborhoods-next');
+
+  function scrollByCard(direction) {
+    var card = carouselTrack.querySelector('.neighborhood-card');
+    if (!card) return;
+    carouselTrack.scrollBy({ left: direction * card.getBoundingClientRect().width, behavior: 'smooth' });
+  }
+
+  function updateArrowState() {
+    var maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
+    prevBtn.disabled = carouselTrack.scrollLeft <= 4;
+    nextBtn.disabled = carouselTrack.scrollLeft >= maxScroll - 4;
+  }
+
+  prevBtn.addEventListener('click', function () { scrollByCard(-1); });
+  nextBtn.addEventListener('click', function () { scrollByCard(1); });
+  carouselTrack.addEventListener('scroll', updateArrowState);
+  window.addEventListener('resize', updateArrowState);
+  updateArrowState();
 </script>
 
 </body>
