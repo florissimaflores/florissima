@@ -54,11 +54,13 @@ header.site {
   right: 0;
   z-index: 100;
   background: transparent;
-  transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
 }
 
 header.site.scrolled {
   background: var(--cream);
+  border-bottom-color: var(--line);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
@@ -111,6 +113,14 @@ header.site.scrolled .logo-text { color: var(--rose-dark); }
 .header-nav a:hover { opacity: 0.75; }
 
 header.site.scrolled .header-nav a { color: var(--rose); }
+
+.header-nav a.has-chevron {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-nav a.has-chevron svg { flex-shrink: 0; }
 
 /* Hero — full bleed, overlay title */
 
