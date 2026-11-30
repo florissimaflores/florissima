@@ -730,7 +730,7 @@ header.site.scrolled .header-nav a { color: var(--rose); }
 .about-broker-media {
   flex: 1 1 50%;
   position: relative;
-  min-height: 440px;
+  min-height: 890px;
 }
 
 .about-broker-media img,
