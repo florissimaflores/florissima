@@ -445,6 +445,16 @@ header.site.scrolled .header-nav a { color: var(--rose); }
   color: var(--rose-dark);
 }
 
+.collection-eyebrow {
+  font-family: "Open Sans", sans-serif;
+  font-size: 12px;
+}
+
+.collection-title {
+  font-family: "Marcellus", serif;
+  font-size: 38px;
+}
+
 .collection-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
