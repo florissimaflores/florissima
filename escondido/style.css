@@ -720,6 +720,106 @@ header.site.scrolled .header-nav a { color: var(--rose); }
   }
 }
 
+/* About broker */
+
+.about-broker {
+  display: flex;
+  align-items: stretch;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.about-broker-media {
+  flex: 1 1 50%;
+  position: relative;
+  min-height: 480px;
+}
+
+.about-broker-media img,
+.about-broker-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-broker-placeholder {
+  background: linear-gradient(145deg, #cac7c1, #8f8c86);
+}
+
+.about-broker-content {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 80px;
+}
+
+.about-broker-title {
+  font-family: "Marcellus", serif;
+  font-size: 34px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--rose-dark);
+  margin: 10px 0 28px;
+}
+
+.about-broker-text {
+  font-family: "Open Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink);
+  opacity: 0.85;
+  text-transform: none;
+  max-width: 460px;
+  margin: 0 0 36px;
+}
+
+.about-broker-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-dark,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn-dark:hover { background: var(--rose-dark); }
+
+.btn-outline {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.btn-outline:hover { border-color: var(--rose); color: var(--rose-dark); }
+
+@media (max-width: 860px) {
+  .about-broker { flex-direction: column; }
+  .about-broker-media { min-height: 320px; }
+  .about-broker-content { padding: 56px 32px; }
+  .about-broker-title { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+  .about-broker-actions { flex-direction: column; width: 100%; }
+  .btn-dark, .btn-outline { width: 100%; }
+}
+
 /* Footer */
 
 footer.site {
