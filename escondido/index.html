@@ -11,17 +11,19 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/escondido/style.css">
 </head>
 <body>
 
 <header class="site" id="header">
   <div class="header-inner">
-    <a href="/" class="logo">
-      <img src="/presentes/img/logo.svg" alt="Floríssima flower shop">
-    </a>
-    <p class="header-tag">SELEÇÃO EXCLUSIVA</p>
+    <a href="#" class="logo logo-text">DUDA</a>
+    <nav class="header-nav">
+      <a href="#">Anuncie aqui</a>
+      <a href="#colecao">Imóveis</a>
+      <a href="#">Redes Sociais</a>
+    </nav>
   </div>
 </header>
 
@@ -30,21 +32,25 @@
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <p class="eyebrow light">PREPARADO ESPECIALMENTE PARA VOCÊ</p>
-    <h1>Uma seleção<br>só sua.</h1>
+    <h1>DUDA</h1>
 
     <div class="search-bar-inner">
       <p class="eyebrow">ENCONTRE RAPIDINHO</p>
       <h2 class="search-bar-title">O que você está procurando?</h2>
       <form class="search-form" id="search-form">
         <div class="search-selects">
-          <div class="search-select-field">
-            <label for="purpose-select" class="sr-only">Pretensão</label>
-            <select id="purpose-select">
-              <option value="">Pretensão</option>
-              <option value="comprar">Comprar</option>
-              <option value="alugar">Alugar</option>
-            </select>
-            <svg class="select-chevron" width="12" height="7" viewBox="0 0 12 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 5 5 5-5"></path></svg>
+          <div class="search-select-field search-purpose-field">
+            <button type="button" class="search-purpose-toggle" id="purpose-toggle" aria-haspopup="true" aria-expanded="false">
+              <span class="field-stack">
+                <span class="field-label">Pretensão</span>
+                <span class="field-value" id="purpose-toggle-value">Comprar</span>
+              </span>
+              <svg class="select-chevron" width="12" height="7" viewBox="0 0 12 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 5 5 5-5"></path></svg>
+            </button>
+            <div class="search-purpose-panel" id="purpose-panel" hidden>
+              <button type="button" class="purpose-option" data-value="comprar">Comprar</button>
+              <button type="button" class="purpose-option" data-value="alugar">Alugar</button>
+            </div>
           </div>
 
           <div class="search-select-field search-type-field">
@@ -69,7 +75,11 @@
             <label for="search-input" class="sr-only">Buscar na seleção</label>
             <input type="text" id="search-input" placeholder="Digite o nome do produto, ocasião ou tipo de flor" autocomplete="off">
           </div>
-          <button type="submit" class="search-btn">BUSCAR</button>
+          <button type="button" class="more-filters-btn">
+            Mais filtros
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1h14M4 5.5h8M6.5 10h3"></path></svg>
+          </button>
+          <button type="submit" class="search-btn">ENCONTRAR IMÓVEL</button>
         </div>
       </form>
       <p class="search-empty" id="search-empty" hidden>Nenhum item encontrado com esse termo — fale com a gente pelo WhatsApp que te ajudamos.</p>
@@ -162,8 +172,39 @@
   var searchForm = document.getElementById('search-form');
   var searchInput = document.getElementById('search-input');
   var searchEmpty = document.getElementById('search-empty');
-  var purposeSelect = document.getElementById('purpose-select');
   var items = document.querySelectorAll('#collection-grid .item');
+
+  var purposeToggle = document.getElementById('purpose-toggle');
+  var purposePanel = document.getElementById('purpose-panel');
+  var purposeToggleValue = document.getElementById('purpose-toggle-value');
+  var purposeOptions = document.querySelectorAll('.purpose-option');
+  var currentPurpose = 'comprar';
+
+  function togglePurposePanel(open) {
+    var shouldOpen = typeof open === 'boolean' ? open : purposePanel.hidden;
+    purposePanel.hidden = !shouldOpen;
+    purposeToggle.setAttribute('aria-expanded', String(shouldOpen));
+  }
+
+  purposeToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    togglePurposePanel();
+  });
+
+  purposeOptions.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentPurpose = btn.dataset.value;
+      purposeToggleValue.textContent = btn.textContent.trim();
+      togglePurposePanel(false);
+      filterItems();
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!purposePanel.hidden && !purposePanel.contains(e.target) && e.target !== purposeToggle) {
+      togglePurposePanel(false);
+    }
+  });
 
   var typeToggle = document.getElementById('type-toggle');
   var typePanel = document.getElementById('type-panel');
@@ -211,7 +252,6 @@
 
   function filterItems() {
     var term = searchInput.value.trim().toLowerCase();
-    var purpose = purposeSelect.value;
     var types = selectedTypes();
     var visibleCount = 0;
 
@@ -219,7 +259,7 @@
       var name = item.querySelector('h3').textContent.toLowerCase();
       var desc = item.querySelector('.item-desc').textContent.toLowerCase();
       var matchesTerm = !term || name.indexOf(term) !== -1 || desc.indexOf(term) !== -1;
-      var matchesPurpose = !purpose || item.dataset.purpose === purpose;
+      var matchesPurpose = !currentPurpose || item.dataset.purpose === currentPurpose;
       var matchesType = !types.length || types.indexOf(item.dataset.tipo) !== -1;
       var matches = matchesTerm && matchesPurpose && matchesType;
       item.style.display = matches ? '' : 'none';
@@ -229,12 +269,13 @@
   }
 
   searchInput.addEventListener('input', filterItems);
-  purposeSelect.addEventListener('change', filterItems);
   searchForm.addEventListener('submit', function (e) {
     e.preventDefault();
     filterItems();
     document.getElementById('colecao').scrollIntoView({ behavior: 'smooth' });
   });
+
+  filterItems();
 </script>
 
 </body>
