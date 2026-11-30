@@ -152,7 +152,15 @@ header.site.scrolled .header-nav a { color: var(--rose); }
   font-family: "Marcellus", serif;
   font-size: 40pt;
   line-height: 1.25;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 1px;
+  border: none;
+  background: rgba(255, 255, 255, 0.6);
+  margin: 0 0 18px;
 }
 
 .hero-subtitle {
