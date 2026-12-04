@@ -1,7 +1,7 @@
 /* Florissima — /links (página de links estilo link-in-bio) */
 
 :root {
-  --bg: #f3f2ef;
+  --bg: #f8f8f8;
   --ink: #1a1a1a;
   --muted: #8f8d89;
   --line: #c9c7c2;
@@ -13,6 +13,7 @@
 html { background: var(--bg); }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -22,11 +23,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
 img { max-width: 100%; display: block; }
 
 a { text-decoration: none; color: inherit; }
 
 .links-page {
+  position: relative;
+  z-index: 1;
   max-width: 480px;
   margin: 0 auto;
   padding: 56px 24px 64px;
@@ -54,6 +67,9 @@ a { text-decoration: none; color: inherit; }
 }
 
 .links-since {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12px;
   font-weight: 300;
   font-style: italic;
@@ -133,7 +149,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .links-item span {
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 400;
   line-height: 1.5;
   padding-right: 20px;
@@ -155,11 +171,15 @@ a { text-decoration: none; color: inherit; }
 .links-handle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   font-size: 12px;
   font-weight: 300;
   color: var(--muted);
   margin: 0;
+  transition: color 0.2s ease;
+}
+
+.links-handle:hover {
+  color: var(--ink);
 }
 
 .dot {
@@ -174,5 +194,5 @@ a { text-decoration: none; color: inherit; }
   .links-page { padding: 44px 18px 48px; }
   .links-heading h1 { font-size: 28px; }
   .links-item img { width: 88px; height: 66px; }
-  .links-item span { font-size: 12px; padding-right: 14px; }
+  .links-item span { font-size: 10px; padding-right: 14px; }
 }
