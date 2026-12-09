@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefing · Floríssima Noivas</title>
+<meta name="description" content="Agende sua reunião para o orçamento do buquê e acessórios de noiva com a Floríssima.">
+<link rel="canonical" href="https://florissimaflores.com.br/noivas/briefing">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Floríssima Noivas">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Orçamento para buquês & acessórios · Floríssima Noivas">
+<meta property="og:description" content="Conte um pouquinho sobre você e agende a sua reunião.">
+<meta property="og:image" content="https://florissimaflores.com.br/noivas/img/hero-banner.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/noivas/style.css">
+<style>
+/* Floríssima — /noivas/briefing (formulário interativo, uma pergunta por vez).
+   Herda cores, fonte e textura de /noivas/style.css. */
+
+html, body { height: 100%; }
+body { overflow: hidden; }
+
+.bf {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* topo */
+.bf-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 24px 18px;
+  flex-shrink: 0;
+}
+.bf-top img { height: 30px; width: auto; }
+.bf-progress {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: transparent;
+}
+.bf-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ink);
+  transition: width .5s cubic-bezier(.65,0,.35,1);
+}
+
+/* palco */
+.bf-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+.bf-step {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.22,.8,.3,1), visibility 0s linear .55s;
+}
+.bf-step.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: .12s, .12s, 0s;
+}
+.bf-step.is-above { transform: translateY(-40px); }
+.bf-inner {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 24px 0 96px;
+}
+
+/* tipografia das perguntas */
+.bf-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.bf-count .slash {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--ink);
+  transform: rotate(18deg);
+}
+.bf-q {
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.45;
+  letter-spacing: .16em;
+  text-transform: lowercase;
+  margin: 0 0 10px;
+}
+.bf-help {
+  font-size: 11px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: .16em;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 30px;
+}
+
+/* intro */
+.bf-intro { text-align: center; }
+.bf-intro .bf-banner {
+  border: 1px solid var(--line);
+  margin: 0 auto 34px;
+  max-width: 320px;
+}
+.bf-intro .bf-banner img { filter: grayscale(100%); width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.bf-intro .bf-q { font-size: 24px; }
+.bf-intro .bf-help { margin-bottom: 34px; }
+
+/* campo de texto */
+.bf-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: .08em;
+  padding: 8px 0 12px;
+  border-radius: 0;
+  outline: none;
+  transition: border-color .2s ease;
+}
+.bf-input::placeholder { color: var(--line); }
+.bf-input:focus { border-bottom-color: var(--ink); }
+
+/* botões */
+.bf-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 30px;
+}
+.bf-intro .bf-actions { justify-content: center; }
+.bf-btn {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .22em;
+  text-transform: lowercase;
+  padding: 14px 26px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background .2s ease, color .2s ease, opacity .2s ease;
+}
+.bf-btn:hover, .bf-btn:focus-visible { background: var(--ink); color: #fff; outline: none; }
+.bf-btn[disabled] { opacity: .3; pointer-events: none; }
+.bf-btn .arr { display: inline-block; margin-left: 8px; }
+.bf-hint {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--muted);
+}
+.bf-hint b { font-weight: 500; color: var(--ink); }
+@media (hover: none) { .bf-hint { display: none; } }
+
+.bf-error {
+  min-height: 18px;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: .16em;
+  color: #8a3b2e;
+  margin: 12px 0 0;
+}
+
+/* calendário */
+.cal {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 18px 16px 14px;
+  user-select: none;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cal-nav {
+  appearance: none;
+  width: 36px; height: 36px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+.cal-nav:hover, .cal-nav:focus-visible { border-color: var(--line); outline: none; }
+.cal-nav[disabled] { opacity: .2; pointer-events: none; }
+.cal-title {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .22em;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.cal-title:hover, .cal-title:focus-visible { border-bottom-color: var(--ink); outline: none; }
+.cal-title small { color: var(--muted); font-size: 9px; margin-left: 6px; }
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-dow {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 300;
+  color: var(--muted);
+  padding: 4px 0 8px;
+  letter-spacing: .14em;
+}
+.cal-day {
+  appearance: none;
+  height: 40px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.cal-day:hover, .cal-day:focus-visible { border-color: var(--ink); outline: none; }
+.cal-day[disabled] { color: var(--line); pointer-events: none; }
+.cal-day.is-today { text-decoration: underline; text-underline-offset: 4px; }
+.cal-day.is-selected { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cal-months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.cal-month {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: .2em;
+  padding: 16px 0;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.cal-month:hover, .cal-month:focus-visible { border-color: var(--ink); outline: none; }
+.cal-month[disabled] { color: var(--line); border-color: transparent; pointer-events: none; }
+.cal-month.is-selected { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cal-picked {
+  margin: 16px 0 0;
+  min-height: 20px;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: .16em;
+  text-align: center;
+}
+.cal-picked em { color: var(--muted); }
+
+/* opções (dias da semana) */
+.bf-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bf-opt {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: .2em;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+.bf-opt:hover, .bf-opt:focus-visible { border-color: var(--ink); background: #fff; outline: none; }
+.bf-opt .key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+  transition: all .2s ease;
+}
+.bf-opt .check {
+  margin-left: auto;
+  opacity: 0;
+  font-size: 13px;
+  letter-spacing: 0;
+  transition: opacity .2s ease;
+}
+.bf-opt.is-selected { border-color: var(--ink); background: #fff; }
+.bf-opt.is-selected .key { background: var(--ink); border-color: var(--ink); color: #fff; }
+.bf-opt.is-selected .check { opacity: 1; }
+.bf-opt.blink { animation: blink .5s ease; }
+@keyframes blink { 0%, 50% { background: #fff; } 25%, 75% { background: var(--card); } }
+
+/* final */
+.bf-final { text-align: center; }
+.bf-msg {
+  border: 1px solid var(--line);
+  background: var(--card);
+  text-align: left;
+  padding: 20px 22px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: .1em;
+  line-height: 1.85;
+}
+.bf-msg-label {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: .22em;
+  margin-bottom: 10px;
+}
+.bf-final .bf-actions { justify-content: center; flex-direction: column; gap: 14px; }
+.bf-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: .2em;
+  cursor: pointer;
+  padding: 4px;
+  border-bottom: 1px solid transparent;
+}
+.bf-link:hover, .bf-link:focus-visible { color: var(--ink); border-bottom-color: var(--ink); outline: none; }
+.bf-countdown { font-size: 10px; font-weight: 300; color: var(--muted); min-height: 16px; margin: 6px 0 0; }
+
+/* navegação inferior */
+.bf-nav {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  transition: opacity .3s ease;
+}
+.bf-nav button {
+  appearance: none;
+  width: 38px; height: 34px;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.bf-nav button:hover { background: var(--ink); color: #fff; }
+.bf-nav button[disabled] { color: var(--line); pointer-events: none; }
+.bf-nav.is-hidden { opacity: 0; pointer-events: none; }
+
+.bf-back-home {
+  position: fixed;
+  left: 20px;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  z-index: 5;
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--muted);
+  transition: color .2s ease;
+}
+.bf-back-home:hover { color: var(--ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 480px) {
+  .bf-top { padding: 22px 16px 10px; }
+  .bf-top img { height: 26px; }
+  .bf-step { padding: 0 16px; }
+  .bf-q { font-size: 19px; letter-spacing: .14em; }
+  .bf-intro .bf-q { font-size: 20px; }
+  .bf-input { font-size: 20px; }
+  .bf-intro .bf-banner { max-width: 240px; margin-bottom: 26px; }
+  .cal { padding: 14px 10px 12px; }
+  .bf-nav { right: 14px; }
+  .bf-back-home { left: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-step, .bf-step.is-active { transition: opacity .2s ease, visibility 0s; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="bf">
+
+  <header class="bf-top">
+    <div class="bf-progress" aria-hidden="true"><span id="progress"></span></div>
+    <a href="/noivas" aria-label="Floríssima Noivas — voltar"><img src="/noivas/img/logo.png" alt="Floríssima Noivas"></a>
+  </header>
+
+  <main class="bf-stage" id="stage">
+
+    <!-- 0 · boas-vindas -->
+    <section class="bf-step bf-intro" data-step="0" aria-labelledby="q0">
+      <div class="bf-inner">
+        <div class="bf-banner"><img src="/noivas/img/link-orcamento.jpg" alt=""></div>
+        <h1 class="bf-q" id="q0">orçamento para buquês &amp; acessórios</h1>
+        <p class="bf-help">três perguntinhas rápidas para agendarmos a sua reunião. leva menos de um minuto.</p>
+        <div class="bf-actions">
+          <button class="bf-btn" type="button" data-next>começar<span class="arr">→</span></button>
+        </div>
+        <p class="bf-hint" style="margin-top:16px">ou pressione <b>enter ↵</b></p>
+      </div>
+    </section>
+
+    <!-- 1 · nome -->
+    <section class="bf-step" data-step="1" aria-labelledby="q1">
+      <form class="bf-inner" id="form-name" novalidate>
+        <p class="bf-count">1 <span class="slash"></span> 3</p>
+        <label class="bf-q" id="q1" for="name" style="display:block">qual é o seu nome?</label>
+        <p class="bf-help">como você gostaria de ser chamada</p>
+        <input class="bf-input" id="name" name="name" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" placeholder="digite aqui…" maxlength="60">
+        <p class="bf-error" id="name-error" role="alert"></p>
+        <div class="bf-actions">
+          <button class="bf-btn" type="submit">ok<span class="arr">✓</span></button>
+          <span class="bf-hint">pressione <b>enter ↵</b></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2 · data do casamento -->
+    <section class="bf-step" data-step="2" aria-labelledby="q2">
+      <div class="bf-inner">
+        <p class="bf-count">2 <span class="slash"></span> 3</p>
+        <h2 class="bf-q" id="q2"><span data-greet></span>quando será o casamento?</h2>
+        <p class="bf-help">toque no mês para ver o ano inteiro</p>
+        <div class="cal" id="cal" role="group" aria-label="calendário"></div>
+        <p class="bf-error" id="date-error" role="alert"></p>
+        <div class="bf-actions">
+          <button class="bf-btn" type="button" id="date-ok" disabled>ok<span class="arr">✓</span></button>
+          <span class="bf-hint">pressione <b>enter ↵</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · dia da reunião -->
+    <section class="bf-step" data-step="3" aria-labelledby="q3">
+      <div class="bf-inner">
+        <p class="bf-count">3 <span class="slash"></span> 3</p>
+        <h2 class="bf-q" id="q3">qual o melhor dia da semana para a nossa reunião?</h2>
+        <p class="bf-help">às quintas, sábados e domingos estamos dedicadas às produções e eventos</p>
+        <div class="bf-options" id="days" role="radiogroup" aria-labelledby="q3"></div>
+        <p class="bf-hint" style="margin-top:18px">pressione <b>a</b>, <b>b</b>, <b>c</b> ou <b>d</b></p>
+      </div>
+    </section>
+
+    <!-- 4 · final -->
+    <section class="bf-step bf-final" data-step="4" aria-labelledby="q4">
+      <div class="bf-inner">
+        <h2 class="bf-q" id="q4">obrigada, <span data-name></span>!</h2>
+        <p class="bf-help">estamos abrindo o whatsapp com a sua mensagem pronta — é só tocar em enviar.</p>
+        <div class="bf-msg">
+          <span class="bf-msg-label">sua mensagem</span>
+          <span id="msg-preview"></span>
+        </div>
+        <p class="bf-countdown" id="countdown" aria-live="polite"></p>
+        <div class="bf-actions">
+          <a class="bf-btn" id="wa-link" href="#" rel="noopener">enviar pelo whatsapp<span class="arr">→</span></a>
+          <button class="bf-link" type="button" id="edit">editar respostas</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <section class="bf-step is-active"><div class="bf-inner" style="text-align:center">
+        <p class="bf-help">ative o javascript ou fale direto conosco:</p>
+        <a class="bf-btn" href="https://wa.me/5521975151898">abrir whatsapp</a>
+      </div></section>
+    </noscript>
+
+  </main>
+
+  <a class="bf-back-home" href="/noivas">← voltar</a>
+  <nav class="bf-nav" id="nav" aria-label="navegar entre perguntas">
+    <button type="button" id="nav-prev" aria-label="pergunta anterior">↑</button>
+    <button type="button" id="nav-next" aria-label="próxima pergunta">↓</button>
+  </nav>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== configuração ===== */
+  var WHATSAPP = '5521975151898';
+  var REDIRECT_MS = 2500;     // tempo até abrir o WhatsApp sozinho
+  var YEARS_AHEAD = 4;        // até quantos anos à frente o calendário vai
+  var DAYS = [                // quinta, sábado e domingo ficam de fora
+    { key: 'a', label: 'segunda-feira' },
+    { key: 'b', label: 'terça-feira' },
+    { key: 'c', label: 'quarta-feira' },
+    { key: 'd', label: 'sexta-feira' }
+  ];
+
+  var MONTHS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var MONTHS_SHORT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var DOW = ['dom','seg','ter','qua','qui','sex','sáb'];
+  var DOW_LONG = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var steps = $$('.bf-step[data-step]');
+  var LAST = steps.length - 1;
+  var state = { step: -1, name: '', date: null, day: '' };
+  var redirectTimer = null, countdownTimer = null;
+
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var maxDate = new Date(today.getFullYear() + YEARS_AHEAD, 11, 31);
+
+  /* ===== navegação ===== */
+  function canEnter(i) {
+    if (i <= 1) return true;
+    if (i === 2) return !!state.name;
+    if (i === 3) return !!state.name && !!state.date;
+    if (i === 4) return !!state.name && !!state.date && !!state.day;
+    return false;
+  }
+
+  function go(i) {
+    if (i < 0 || i > LAST || i === state.step) return;
+    if (i > state.step && !canEnter(i)) return;
+    cancelRedirect();
+    var prev = state.step;
+    state.step = i;
+    steps.forEach(function (el, idx) {
+      el.classList.toggle('is-active', idx === i);
+      el.classList.toggle('is-above', idx < i);
+      el.setAttribute('aria-hidden', idx === i ? 'false' : 'true');
+      if ('inert' in el) el.inert = idx !== i;
+    });
+    $('#progress').style.width = (i / LAST * 100) + '%';
+    $('#nav').classList.toggle('is-hidden', i === 0 || i === LAST);
+    $('#nav-prev').disabled = i <= 1;
+    $('#nav-next').disabled = !canEnter(i + 1) || i + 1 >= LAST;
+    onEnter(i, prev);
+  }
+  function next() { submitStep(state.step); }
+  function back() { go(state.step - 1); }
+
+  function onEnter(i) {
+    var active = steps[i];
+    setTimeout(function () {
+      if (i === 1) { $('#name').focus({ preventScroll: true }); return; }
+      if (i === 2) { var f = $('.cal-day.is-selected', active) || $('.cal-day:not([disabled])', active); if (f && !isTouch) f.focus({ preventScroll: true }); return; }
+      if (i === 3) { var o = $('.bf-opt.is-selected', active) || $('.bf-opt', active); if (o && !isTouch) o.focus({ preventScroll: true }); return; }
+      if (i === 4) { finish(); }
+      var b = $('button, a', active); if (b && !isTouch) b.focus({ preventScroll: true });
+    }, 450);
+    $('#live').textContent = (steps[i].querySelector('.bf-q') || {}).textContent || '';
+  }
+  var isTouch = window.matchMedia('(hover: none)').matches;
+
+  function submitStep(i) {
+    if (i === 0) return go(1);
+    if (i === 1) return submitName();
+    if (i === 2) return submitDate();
+    if (i === 3) { if (state.day) go(4); return; }
+  }
+
+  /* ===== 1 · nome ===== */
+  function tidyName(v) {
+    return v.replace(/\s+/g, ' ').trim();
+  }
+  function submitName() {
+    var v = tidyName($('#name').value);
+    if (v.length < 2) {
+      $('#name-error').textContent = 'por favor, escreva o seu nome';
+      $('#name').focus();
+      return;
+    }
+    $('#name-error').textContent = '';
+    state.name = v;
+    var first = v.split(' ')[0];
+    $$('[data-greet]').forEach(function (el) { el.textContent = 'prazer, ' + first + '! '; });
+    $$('[data-name]').forEach(function (el) { el.textContent = first; });
+    go(2);
+  }
+  $('#form-name').addEventListener('submit', function (e) { e.preventDefault(); submitName(); });
+  $('#name').addEventListener('input', function () { $('#name-error').textContent = ''; });
+
+  /* ===== 2 · calendário ===== */
+  var cal = $('#cal');
+  var view = { mode: 'month', y: today.getFullYear(), m: today.getMonth() };
+
+  function sameDay(a, b) { return a && b && a.getTime() === b.getTime(); }
+  function longDate(d) { return d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear(); }
+
+  function renderCal() {
+    var html = '';
+    var minY = today.getFullYear(), maxY = maxDate.getFullYear();
+    if (view.mode === 'month') {
+      var first = new Date(view.y, view.m, 1);
+      var prevOk = view.y > minY || view.m > today.getMonth();
+      var nextOk = view.y < maxY || view.m < 11;
+      html += '<div class="cal-head">' +
+        '<button type="button" class="cal-nav" data-cal="prev" aria-label="mês anterior"' + (prevOk ? '' : ' disabled') + '>‹</button>' +
+        '<button type="button" class="cal-title" data-cal="year" aria-label="ver o ano inteiro">' + MONTHS[view.m] + ' ' + view.y + '<small>▾</small></button>' +
+        '<button type="button" class="cal-nav" data-cal="next" aria-label="próximo mês"' + (nextOk ? '' : ' disabled') + '>›</button>' +
+        '</div><div class="cal-grid">';
+      DOW.forEach(function (d) { html += '<span class="cal-dow" aria-hidden="true">' + d + '</span>'; });
+      for (var p = 0; p < first.getDay(); p++) html += '<span></span>';
+      var dim = new Date(view.y, view.m + 1, 0).getDate();
+      for (var d = 1; d <= dim; d++) {
+        var dt = new Date(view.y, view.m, d);
+        var cls = 'cal-day' + (sameDay(dt, today) ? ' is-today' : '') + (sameDay(dt, state.date) ? ' is-selected' : '');
+        var off = dt < today || dt > maxDate;
+        html += '<button type="button" class="' + cls + '" data-day="' + d + '" aria-label="' + DOW_LONG[dt.getDay()] + ', ' + longDate(dt) + '"' +
+          (sameDay(dt, state.date) ? ' aria-pressed="true"' : '') + (off ? ' disabled' : '') + '>' + d + '</button>';
+      }
+      html += '</div>';
+    } else {
+      html += '<div class="cal-head">' +
+        '<button type="button" class="cal-nav" data-cal="prevY" aria-label="ano anterior"' + (view.y > minY ? '' : ' disabled') + '>‹</button>' +
+        '<button type="button" class="cal-title" data-cal="month" aria-label="voltar aos dias">' + view.y + '</button>' +
+        '<button type="button" class="cal-nav" data-cal="nextY" aria-label="próximo ano"' + (view.y < maxY ? '' : ' disabled') + '>›</button>' +
+        '</div><div class="cal-months">';
+      MONTHS_SHORT.forEach(function (mn, i) {
+        var off = view.y === minY && i < today.getMonth();
+        var sel = state.date && state.date.getFullYear() === view.y && state.date.getMonth() === i;
+        html += '<button type="button" class="cal-month' + (sel ? ' is-selected' : '') + '" data-month="' + i + '" aria-label="' + MONTHS[i] + ' de ' + view.y + '"' + (off ? ' disabled' : '') + '>' + mn + '</button>';
+      });
+      html += '</div>';
+    }
+    html += '<p class="cal-picked" aria-live="polite">' +
+      (state.date ? DOW_LONG[state.date.getDay()] + ', ' + longDate(state.date) : '<em>nenhuma data selecionada</em>') + '</p>';
+    cal.innerHTML = html;
+    $('#date-ok').disabled = !state.date;
+    $('#nav-next').disabled = state.step === 2 && !state.date;
+  }
+
+  cal.addEventListener('click', function (e) {
+    var t = e.target.closest('button');
+    if (!t || t.disabled) return;
+    var a = t.getAttribute('data-cal');
+    if (a === 'prev') { view.m--; if (view.m < 0) { view.m = 11; view.y--; } }
+    else if (a === 'next') { view.m++; if (view.m > 11) { view.m = 0; view.y++; } }
+    else if (a === 'year') view.mode = 'year';
+    else if (a === 'month') view.mode = 'month';
+    else if (a === 'prevY') view.y--;
+    else if (a === 'nextY') view.y++;
+    else if (t.hasAttribute('data-month')) {
+      view.m = +t.getAttribute('data-month'); view.mode = 'month';
+    } else if (t.hasAttribute('data-day')) {
+      state.date = new Date(view.y, view.m, +t.getAttribute('data-day'));
+      $('#date-error').textContent = '';
+    }
+    renderCal();
+    // mantém o foco no botão equivalente depois de redesenhar
+    var sel = a ? '[data-cal="' + (a === 'year' ? 'month' : a === 'month' ? 'year' : a) + '"]'
+      : t.hasAttribute('data-day') ? '[data-day="' + t.getAttribute('data-day') + '"]'
+      : '.cal-day:not([disabled])';
+    var f = $(sel, cal); if (f && !f.disabled) f.focus({ preventScroll: true });
+  });
+
+  // setas do teclado no calendário
+  cal.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t.classList.contains('cal-day')) return;
+    var delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    var d = new Date(view.y, view.m, +t.getAttribute('data-day') + delta);
+    if (d < today || d > maxDate) return;
+    view.y = d.getFullYear(); view.m = d.getMonth();
+    renderCal();
+    var f = $('[data-day="' + d.getDate() + '"]', cal); if (f) f.focus();
+  });
+
+  function submitDate() {
+    if (!state.date) { $('#date-error').textContent = 'escolha a data no calendário'; return; }
+    go(3);
+  }
+  $('#date-ok').addEventListener('click', submitDate);
+
+  /* ===== 3 · dia da reunião ===== */
+  var daysBox = $('#days');
+  daysBox.innerHTML = DAYS.map(function (d) {
+    return '<button type="button" class="bf-opt" role="radio" aria-checked="false" data-value="' + d.label + '">' +
+      '<span class="key" aria-hidden="true">' + d.key.toUpperCase() + '</span>' + d.label + '<span class="check" aria-hidden="true">✓</span></button>';
+  }).join('');
+
+  function pickDay(btn) {
+    state.day = btn.getAttribute('data-value');
+    $$('.bf-opt', daysBox).forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-selected', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    btn.classList.remove('blink'); void btn.offsetWidth; btn.classList.add('blink');
+    setTimeout(function () { if (state.step === 3) go(4); }, 550);
+  }
+  daysBox.addEventListener('click', function (e) {
+    var b = e.target.closest('.bf-opt'); if (b) pickDay(b);
+  });
+
+  /* ===== 4 · mensagem + WhatsApp ===== */
+  function message() {
+    return 'Olá, Floríssima! Meu nome é ' + state.name +
+      ', vou me casar em ' + longDate(state.date) +
+      ' e gostaria de conversar sobre o meu buquê. O melhor dia para a nossa reunião é ' + state.day + '.';
+  }
+  function waUrl() {
+    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
+  }
+  function finish() {
+    $('#msg-preview').textContent = message();
+    var url = waUrl();
+    $('#wa-link').href = url;
+    var left = Math.ceil(REDIRECT_MS / 1000);
+    var cd = $('#countdown');
+    cd.textContent = 'abrindo o whatsapp em ' + left + '…';
+    countdownTimer = setInterval(function () {
+      left--; cd.textContent = left > 0 ? 'abrindo o whatsapp em ' + left + '…' : 'abrindo o whatsapp…';
+    }, 1000);
+    redirectTimer = setTimeout(function () {
+      clearInterval(countdownTimer);
+      window.location.href = url;   // mesma aba: não é bloqueado como pop-up
+      setTimeout(function () { cd.textContent = 'se o whatsapp não abriu, toque no botão abaixo'; }, 1500);
+    }, REDIRECT_MS);
+  }
+  function cancelRedirect() {
+    clearTimeout(redirectTimer); clearInterval(countdownTimer);
+    var cd = $('#countdown'); if (cd) cd.textContent = '';
+  }
+  $('#wa-link').addEventListener('click', cancelRedirect);
+  $('#edit').addEventListener('click', function () { go(1); });
+
+  /* ===== controles gerais ===== */
+  $$('[data-next]').forEach(function (b) { b.addEventListener('click', next); });
+  $('#nav-prev').addEventListener('click', back);
+  $('#nav-next').addEventListener('click', next);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var inField = e.target.tagName === 'INPUT';
+    if (state.step === 3 && !inField) {
+      var k = e.key.toLowerCase();
+      var idx = DAYS.findIndex(function (d) { return d.key === k; });
+      if (idx < 0 && /^[1-4]$/.test(k)) idx = +k - 1;
+      if (idx >= 0) { e.preventDefault(); pickDay($$('.bf-opt', daysBox)[idx]); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var opts = $$('.bf-opt', daysBox), cur = opts.indexOf(document.activeElement);
+        var n = cur < 0 ? 0 : (cur + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+        e.preventDefault(); opts[n].focus(); return;
+      }
+    }
+    if (e.key === 'Enter' && !inField) {
+      var tgt = e.target;
+      // Enter num dia do calendário: seleciona; com a data já escolhida, avança
+      if (tgt.classList && tgt.classList.contains('cal-day') && !tgt.classList.contains('is-selected')) return;
+      if (tgt.tagName === 'A' || (tgt.tagName === 'BUTTON' && !tgt.classList.contains('cal-day'))) return;
+      e.preventDefault(); next();
+    }
+    if (e.key === 'Escape' && state.step > 1 && !inField) back();
+  });
+
+  // rolar com a roda/trackpad também navega, como no typeform
+  var wheelLock = false;
+  $('#stage').addEventListener('wheel', function (e) {
+    var sc = steps[state.step];
+    if (sc.scrollHeight > sc.clientHeight + 4) return; // deixa rolar o conteúdo quando ele é maior que a tela
+    if (wheelLock || Math.abs(e.deltaY) < 30) return;
+    wheelLock = true; setTimeout(function () { wheelLock = false; }, 900);
+    if (e.deltaY > 0 && state.step < 3) next(); else if (e.deltaY < 0 && state.step < LAST) back();
+  }, { passive: true });
+
+  renderCal();
+  go(0);
+})();
+</script>
+</body>
+</html>
