@@ -37,13 +37,34 @@ body { overflow: hidden; }
 /* topo */
 .bf-top {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 26px 24px 18px;
   flex-shrink: 0;
 }
-.bf-top img { height: 30px; width: auto; }
+.bf-top-default {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bf-top-default img { height: 30px; width: auto; }
+.bf-top-intro {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bf-top-intro .bf-top-label {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: .14em;
+  text-transform: lowercase;
+  color: var(--ink);
+}
+.bf-top-intro .bf-top-year {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
 .bf-progress {
   position: absolute;
   left: 0; right: 0; top: 0;
@@ -432,15 +453,42 @@ body { overflow: hidden; }
 
 @media (max-width: 480px) {
   .bf-top { padding: 22px 16px 10px; }
-  .bf-top img { height: 26px; }
+  .bf-top-default img { height: 26px; }
   .bf-step { padding: 0 16px; }
   .bf-q { font-size: 19px; letter-spacing: .14em; }
-  .bf-intro .bf-q { font-size: 20px; }
   .bf-input { font-size: 20px; }
-  .bf-intro .bf-banner { max-width: 240px; margin-bottom: 26px; }
   .cal { padding: 14px 10px 12px; }
   .bf-nav { right: 14px; }
   .bf-back-home { left: 16px; }
+
+  /* tela inicial: barra categoria + ano no lugar da logo/progresso */
+  body.step-intro .bf-top-default { display: none; }
+  body.step-intro .bf-top-intro { display: flex; }
+
+  .bf-intro .bf-banner {
+    max-width: none;
+    margin: 0 -16px 28px;
+  }
+  .bf-intro .bf-banner img { aspect-ratio: 10 / 3; }
+
+  .bf-intro .bf-q {
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+    line-height: 1.25;
+  }
+  .bf-intro .bf-help {
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: normal;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: .85;
+  }
+  .bf-intro .bf-help strong { font-weight: 600; }
+  .bf-intro .bf-help .u { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -454,7 +502,13 @@ body { overflow: hidden; }
 
   <header class="bf-top">
     <div class="bf-progress" aria-hidden="true"><span id="progress"></span></div>
-    <a href="/noivas" aria-label="Floríssima Noivas — voltar"><img src="/noivas/img/logo.png" alt="Floríssima Noivas"></a>
+    <div class="bf-top-intro" id="topIntro">
+      <span class="bf-top-label">orçamento buquês &amp; acessórios</span>
+      <span class="bf-top-year" id="topYear"></span>
+    </div>
+    <div class="bf-top-default" id="topDefault">
+      <a href="/noivas" aria-label="Floríssima Noivas — voltar"><img src="/noivas/img/logo.png" alt="Floríssima Noivas"></a>
+    </div>
   </header>
 
   <main class="bf-stage" id="stage">
@@ -463,8 +517,8 @@ body { overflow: hidden; }
     <section class="bf-step bf-intro" data-step="0" aria-labelledby="q0">
       <div class="bf-inner">
         <div class="bf-banner"><img src="/noivas/img/link-orcamento.jpg" alt=""></div>
-        <h1 class="bf-q" id="q0">orçamento para buquês &amp; acessórios</h1>
-        <p class="bf-help">três perguntinhas rápidas para agendarmos a sua reunião. leva menos de um minuto.</p>
+        <h1 class="bf-q" id="q0">vamos iniciar a primeira etapa:</h1>
+        <p class="bf-help">aqui você irá responder <strong>3 perguntas simples</strong> sobre o seu grande dia para agendarmos sua reunião, <span class="u">leva menos de 1 minuto.</span></p>
         <div class="bf-actions">
           <button class="bf-btn" type="button" data-next>começar<span class="arr">→</span></button>
         </div>
@@ -601,6 +655,7 @@ body { overflow: hidden; }
       if ('inert' in el) el.inert = idx !== i;
     });
     $('#progress').style.width = (i / LAST * 100) + '%';
+    document.body.classList.toggle('step-intro', i === 0);
     $('#nav').classList.toggle('is-hidden', i === 0 || i === LAST);
     $('#nav-prev').disabled = i <= 1;
     $('#nav-next').disabled = !canEnter(i + 1) || i + 1 >= LAST;
@@ -836,6 +891,7 @@ body { overflow: hidden; }
     if (e.deltaY > 0 && state.step < 3) next(); else if (e.deltaY < 0 && state.step < LAST) back();
   }, { passive: true });
 
+  $('#topYear').textContent = today.getFullYear();
   renderCal();
   go(0);
 })();
