@@ -129,6 +129,7 @@ body { overflow: hidden; }
 
 /* intro */
 .bf-intro { text-align: center; }
+.bf-intro-logo { display: none; }
 .bf-intro .bf-banner {
   border: 1px solid var(--line);
   margin: 0 auto 34px;
@@ -443,6 +444,9 @@ body { overflow: hidden; }
   .bf-nav { right: 14px; }
   .bf-back-home { left: 16px; }
 
+  body.step-intro .bf-top { display: none; }
+  .bf-intro-logo { display: block; width: fit-content; margin: 0 auto 22px; }
+  .bf-intro-logo img { height: 30px; width: auto; }
   .bf-intro .bf-banner { margin-bottom: 28px; }
   .bf-intro .bf-banner img { aspect-ratio: 429 / 161; }
   .bf-q-break { display: block; }
@@ -488,6 +492,7 @@ body { overflow: hidden; }
     <!-- 0 · boas-vindas -->
     <section class="bf-step bf-intro" data-step="0" aria-labelledby="q0">
       <div class="bf-inner">
+        <a class="bf-intro-logo" href="/noivas" aria-label="Floríssima Noivas — voltar"><img src="/noivas/img/logo.png" alt="Floríssima Noivas"></a>
         <div class="bf-banner"><img src="/noivas/img/briefing-banner.jpg" alt=""></div>
         <h1 class="bf-q" id="q0">vamos iniciar<br class="bf-q-break"> a primeira etapa:</h1>
         <p class="bf-help">aqui você irá responder <strong>3 perguntas simples</strong> sobre o seu grande dia para agendarmos sua reunião, <span class="u">leva menos<br class="bf-q-break"> de 1 minuto para responder.</span></p>
@@ -627,6 +632,7 @@ body { overflow: hidden; }
       if ('inert' in el) el.inert = idx !== i;
     });
     $('#progress').style.width = (i / LAST * 100) + '%';
+    document.body.classList.toggle('step-intro', i === 0);
     $('#nav').classList.toggle('is-hidden', i === 0 || i === LAST);
     $('#nav-prev').disabled = i <= 1;
     $('#nav-next').disabled = !canEnter(i + 1) || i + 1 >= LAST;
@@ -638,6 +644,7 @@ body { overflow: hidden; }
   function onEnter(i) {
     var active = steps[i];
     setTimeout(function () {
+      if (i === 0) { var s = $('[data-next]', active); if (s && !isTouch) s.focus({ preventScroll: true }); return; }
       if (i === 1) { $('#name').focus({ preventScroll: true }); return; }
       if (i === 2) { var f = $('.cal-day.is-selected', active) || $('.cal-day:not([disabled])', active); if (f && !isTouch) f.focus({ preventScroll: true }); return; }
       if (i === 3) { var o = $('.bf-opt.is-selected', active) || $('.bf-opt', active); if (o && !isTouch) o.focus({ preventScroll: true }); return; }
